@@ -1,11 +1,18 @@
 import sqlite3
+from contextlib import contextmanager
 from flask import Flask, render_template, request
 from datetime import date
 
 app = Flask(_name_)
-
+@contextmanager
 def conectar():
-    return sqlite3.connect("agendamentos.db")
+    conexao = sqlite3.connect("agendamentos.db")
+    try:
+        with conexao:
+            yield conexao
+    finally:
+        conexao.close()
+
 
 def criar_banco():
     with conectar() as conexao:
