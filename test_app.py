@@ -11,7 +11,7 @@ class TestAgendamento(unittest.TestCase):
         self.assertEqual(resposta.status_code, 200)
 
     def test_consulta_agendamentos(self):
-        resposta = self.client.get("/consultar")
+        resposta = self.client.get("/agendamentos")
         self.assertEqual(resposta.status_code, 200)
 
 if __name__ == "__main__":
