@@ -29,7 +29,35 @@
 </head>
 <body>
     <h1>Agendamentos realizados</h1>
+<button type="button" aria-pressed="false"
+    onclick="this.setAttribute('aria-pressed',
+    document.body.classList.toggle('alto-contraste'))">
+    Alto contraste
+</button>
 
+<style>
+    .alto-contraste {
+        background: #000;
+        color: #fff;
+        font-size: 20px;
+    }
+
+    .alto-contraste th,
+    .alto-contraste td,
+    .alto-contraste button {
+        background: #000;
+        color: #ffff00;
+        border: 2px solid #fff;
+    }
+
+    .alto-contraste a {
+        color: #ffff00;
+    }
+
+    .alto-contraste :focus-visible {
+        outline: 3px solid #ffff00;
+    }
+</style>
     <div class="tabela">
     <table>
         <caption>Lista de agendamentos</caption>
