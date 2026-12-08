@@ -1,0 +1,25 @@
+name: Testes Automatizados
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  testes:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Baixar codigo
+        uses: actions/checkout@v4
+
+      - name: Configurar Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Instalar dependencias
+        run: pip install flask pytest pytest-cov
+
+      - name: Executar testes e cobertura
+        run: python -m pytest -v --cov=app --cov-report=term-missing
