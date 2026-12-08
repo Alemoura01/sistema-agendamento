@@ -2,7 +2,7 @@ import sqlite3
 from flask import Flask, render_template, request
 from datetime import date
 
-app = Flask(_name_)
+app = Flask(__name__)
 
 def conectar():
     return sqlite3.connect("agendamentos.db")
@@ -66,5 +66,5 @@ def consultar():
 
 criar_banco()
 
-if _name_ == "_main_":
+if __name__ == "__main__":
     app.run()
